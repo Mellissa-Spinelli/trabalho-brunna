@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { SITE_NAME } from '../data/site.js';
+import { requestTheatreReplay } from '../data/project.js';
 
 const quickLinks = [
   { number: '01', icon: '✒', title: 'O escritor', text: 'Conheça a vida e a trajetória de Graça Aranha.', href: '#escritor' },
@@ -66,6 +67,7 @@ export default function HomePage() {
           <div className="hero-actions">
             <a className="button button-primary" href="#escritor">Explorar o universo literário <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="#/jogo">Girar a roleta <span aria-hidden="true">→</span></a>
+            <button className="text-link intro-replay-trigger" type="button" onClick={requestTheatreReplay}>Rever apresentação <span aria-hidden="true">↻</span></button>
           </div>
           <div className="hero-note"><span aria-hidden="true">✳</span><span>Uma leitura sobre encontros, conflitos e a sociedade brasileira.</span></div>
         </div>
