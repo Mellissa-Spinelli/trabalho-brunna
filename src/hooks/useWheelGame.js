@@ -12,41 +12,38 @@ export function useWheelGame() {
   const [spinning, setSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [notice, setNotice] = useState('');
+  const [finished, setFinished] = useState(false);
   const timer = useRef(null);
   const rotationRef = useRef(0);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const spin = useCallback(() => {
-    if (spinning || currentQuestion) return;
+    if (spinning || currentQuestion || finished) return;
 
-    const isNewRound = usedIds.length === questions.length;
-    const available = isNewRound ? questions : questions.filter((question) => !usedIds.includes(question.id));
+    const available = questions.filter((question) => !usedIds.includes(question.id));
+    if (!available.length) return;
     const question = available[Math.floor(Math.random() * available.length)];
     const questionIndex = questions.findIndex((item) => item.id === question.id);
-    const desiredAngle = ((-36 - questionIndex * 72) % 360 + 360) % 360;
+    const desiredAngle = ((-9 - questionIndex * 18) % 360 + 360) % 360;
     const currentAngle = ((rotationRef.current % 360) + 360) % 360;
     const extra = (desiredAngle - currentAngle + 360) % 360;
     const nextRotation = rotationRef.current + 360 * 5 + extra;
 
-    if (isNewRound) {
-      setUsedIds([]);
-      setNotice('Nova rodada! As cinco perguntas estão na roleta.');
-    } else {
-      setNotice('');
-    }
+    setNotice('');
 
     setSpinning(true);
     rotationRef.current = nextRotation;
     setRotation(nextRotation);
 
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 30 : SPIN_DURATION;
     timer.current = window.setTimeout(() => {
       setCurrentQuestion(question);
-      setUsedIds((previous) => [...(isNewRound ? [] : previous), question.id]);
+      setUsedIds((previous) => [...previous, question.id]);
       setSpinning(false);
       setNotice('');
-    }, SPIN_DURATION);
-  }, [currentQuestion, spinning, usedIds]);
+    }, delay);
+  }, [currentQuestion, finished, spinning, usedIds]);
 
   const answer = useCallback((optionIndex) => {
     if (!currentQuestion || result !== null || spinning) return;
@@ -63,10 +60,17 @@ export function useWheelGame() {
 
   const continueGame = useCallback(() => {
     if (result === null) return;
+    if (usedIds.length === questions.length) {
+      setFinished(true);
+      setCurrentQuestion(null);
+      setSelectedAnswer(null);
+      setResult(null);
+      return;
+    }
     setCurrentQuestion(null);
     setSelectedAnswer(null);
     setResult(null);
-  }, [result]);
+  }, [result, usedIds.length]);
 
   const restart = useCallback(() => {
     window.clearTimeout(timer.current);
@@ -77,6 +81,7 @@ export function useWheelGame() {
     setResult(null);
     setSpinning(false);
     setNotice('');
+    setFinished(false);
     rotationRef.current = 0;
     setRotation(0);
   }, []);
@@ -90,6 +95,7 @@ export function useWheelGame() {
     spinning,
     rotation,
     notice,
+    finished,
     spin,
     answer,
     continueGame,

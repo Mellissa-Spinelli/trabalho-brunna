@@ -14,7 +14,7 @@ export default function App() {
   useEffect(() => {
     const syncRoute = () => setRoute(readRoute());
     window.addEventListener('hashchange', syncRoute);
-    document.title = route === 'game' ? `Roleta do Conhecimento — ${SITE_NAME}` : `${SITE_NAME} — aprender é uma aventura`;
+    document.title = route === 'game' ? `O grande desafio literário — ${SITE_NAME}` : `${SITE_NAME} — Entre palavras, ideias e transformações`;
     return () => window.removeEventListener('hashchange', syncRoute);
   }, [route]);
 
