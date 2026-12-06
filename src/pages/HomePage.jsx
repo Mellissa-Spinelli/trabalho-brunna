@@ -69,9 +69,9 @@ export default function HomePage() {
           </div>
           <div className="hero-note"><span aria-hidden="true">✳</span><span>Uma leitura sobre encontros, conflitos e a sociedade brasileira.</span></div>
         </div>
-        <div className="hero-art" aria-label="Retrato histórico de Graça Aranha sobre fundo verde de biblioteca">
-          <div className="hero-art-frame"><img src="./images/graca-aranha.jpg" alt="Retrato de Graça Aranha, por volta de 1930" /></div>
-          <span className="art-caption">GRAÇA ARANHA <i>·</i> c. 1930</span>
+        <div className="hero-art" aria-label="Ariranha, personagem literária fictícia que acolhe as visitas do CANAÃ">
+          <div className="hero-art-frame"><img src="./images/ariranha.jpg" alt="Ariranha, uma lontra de terno antigo com livro e caneta-tinteiro" /></div>
+          <span className="art-caption">ARIRANHA <i>·</i> O ESCRITOR DE CANAÃ</span>
           <span className="art-seal" aria-hidden="true">C<br /><small>1902</small></span>
           <span className="art-leaf leaf-one" aria-hidden="true">❧</span>
           <span className="art-leaf leaf-two" aria-hidden="true">❧</span>
@@ -166,7 +166,7 @@ export default function HomePage() {
       <section className="challenge-band">
         <div className="container challenge-inner"><div><p className="eyebrow">05 · SUA VEZ</p><h2>O que ficou<br /><em>na memória?</em></h2><p>Vinte perguntas para percorrer as ideias, os personagens e o tempo de <em>Canaã</em>.</p></div><a className="button button-paper" href="#/jogo">Ir para a roleta literária <span aria-hidden="true">↗</span></a><span className="challenge-ornament" aria-hidden="true">❧</span></div>
       </section>
-      <footer className="site-footer container"><span>© 2026 CANAÃ · Projeto escolar de Literatura Brasileira</span><span>Retrato: Arquivo ABL via <a href="https://commons.wikimedia.org/wiki/File:Retrato_de_Gra%C3%A7a_Aranha.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a> · Domínio público</span><a href="#inicio">Voltar ao início ↑</a></footer>
+      <footer className="site-footer container"><span>© 2026 CANAÃ · Projeto escolar de Literatura Brasileira</span><span>Ariranha é uma personagem ficcional, criada para este projeto e inspirada na ariranha brasileira.</span><a href="#inicio">Voltar ao início ↑</a></footer>
     </main>
   );
 }

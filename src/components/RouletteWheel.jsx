@@ -14,10 +14,10 @@ function segmentPath(index) {
 export default function RouletteWheel({ rotation = 0, spinning = false, selectedId }) {
   return (
     <div className={`wheel-wrap ${spinning ? 'is-spinning' : ''}`}>
-      <span className="wheel-pointer" aria-hidden="true"><svg viewBox="0 0 30 36"><path d="M15 36 1 2l14 8L29 2 15 36Z" fill="#A77B49" stroke="#263D32" strokeWidth="2" strokeLinejoin="round" /></svg></span>
+      <span className="wheel-pointer" aria-hidden="true"><svg viewBox="0 0 30 36"><path d="M15 36 1 2l14 8L29 2 15 36Z" fill="var(--gold)" stroke="var(--coffee)" strokeWidth="2" strokeLinejoin="round" /></svg></span>
       <div className="wheel-rim">
         <svg className="wheel" viewBox="0 0 200 200" style={{ transform: `rotate(${rotation}deg)` }} role="img" aria-label="Roleta literária com vinte casas numeradas">
-          <circle cx="100" cy="100" r="96" fill="#F6F0E5" />
+          <circle cx="100" cy="100" r="96" fill="var(--cream)" />
           {questions.map((question, index) => {
             const label = pointAt(-90 + index * 18 + 9, 70);
             return (
@@ -27,8 +27,8 @@ export default function RouletteWheel({ rotation = 0, spinning = false, selected
               </g>
             );
           })}
-          <circle cx="100" cy="100" r="17" fill="#F6F0E5" stroke="#A77B49" strokeWidth="2" />
-          <circle cx="100" cy="100" r="5" fill="#743D3A" />
+          <circle cx="100" cy="100" r="17" fill="var(--cream)" stroke="var(--caramel)" strokeWidth="2" />
+          <circle cx="100" cy="100" r="5" fill="var(--wine)" />
         </svg>
       </div>
       <span className="wheel-spark spark-one" aria-hidden="true">✳</span>

@@ -1,6 +1,8 @@
 # TRABALHO BRUNNA
 
-Site educacional interativo feito com React, JavaScript, CSS e Vite. O jogo funciona inteiramente no navegador, sem servidor ou banco de dados.
+Site educacional interativo sobre Graça Aranha e *Canaã*, feito com React, JavaScript, CSS e Vite. A roleta e o chat literário funcionam inteiramente no navegador, sem servidor ou banco de dados.
+
+A Ariranha, “O Escritor de Canaã”, é uma personagem fictícia do projeto. O chat responde a perguntas sobre o conteúdo apresentado no site usando respostas locais; não é conectado a um modelo de inteligência artificial ou serviço externo.
 
 ## Executar localmente
 

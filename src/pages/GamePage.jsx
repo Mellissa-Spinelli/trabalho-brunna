@@ -3,6 +3,7 @@ import { SITE_NAME } from '../data/site.js';
 import { useWheelGame } from '../hooks/useWheelGame.js';
 import Scoreboard from '../components/Scoreboard.jsx';
 import RouletteWheel from '../components/RouletteWheel.jsx';
+import AriranhaMascot from '../components/AriranhaMascot.jsx';
 
 function performanceMessage(correct) {
   if (correct >= 18) return 'Excelente! Você demonstrou um ótimo domínio sobre Graça Aranha e o Pré-Modernismo.';
@@ -34,6 +35,7 @@ export default function GamePage() {
 
       {game.finished ? (
         <section className="results-panel" aria-live="polite">
+          <AriranhaMascot mood={game.stats.correct >= 10 ? 'correct' : 'incorrect'} className="result-mascot" />
           <div className="result-seal"><span>{game.stats.correct}</span><small>DE 20</small></div>
           <p className="eyebrow dark-eyebrow">FIM DA JORNADA</p><h2>Seu percurso<br /><em>pela literatura.</em></h2>
           <p className="result-message">{performanceMessage(game.stats.correct)}</p>
@@ -65,7 +67,7 @@ export default function GamePage() {
                     return <button className={`answer-option ${stateClass}`} key={option} type="button" onClick={() => game.answer(index)} disabled={game.result !== null}><span className="answer-letter">{String.fromCharCode(65 + index)}</span><span className="answer-text">{option}</span>{game.result && isRight && <span className="answer-mark" aria-label="Resposta correta">✓</span>}{game.result && isChosen && !isRight && <span className="answer-mark" aria-label="Sua escolha">×</span>}</button>;
                   })}
                 </div>
-                {game.result ? <div className={`feedback-box ${game.result}`} role="status" aria-live="polite"><span className="feedback-symbol" aria-hidden="true">{game.result === 'correct' ? '✓' : '↗'}</span><span><b>{game.result === 'correct' ? 'Resposta correta.' : `A resposta correta é ${String.fromCharCode(65 + question.answer)}.`}</b><small>{question.explanation}</small></span></div> : <p className="answer-hint"><span>↳</span> Escolha uma alternativa para responder</p>}
+                {game.result ? <div className={`feedback-box ${game.result}`} role="status" aria-live="polite"><AriranhaMascot mood={game.result} compact /><span><b>{game.result === 'correct' ? 'Excelente! Uma resposta digna de uma boa leitora!' : 'Não desanime! Até os melhores escritores precisam revisar seus textos.'}</b><small>{game.result === 'incorrect' && `A resposta correta é ${String.fromCharCode(65 + question.answer)}. `}{question.explanation}</small></span></div> : <p className="answer-hint"><span>↳</span> Escolha uma alternativa para responder</p>}
                 {game.result && <button className="continue-button" type="button" onClick={game.continueGame}>{game.usedCount === questions.length ? 'Ver resultado' : 'Próxima rodada'} <span aria-hidden="true">→</span></button>}
               </div>
             )}
