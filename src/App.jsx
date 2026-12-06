@@ -16,7 +16,7 @@ export default function App() {
   useEffect(() => {
     const syncRoute = () => setRoute(readRoute());
     window.addEventListener('hashchange', syncRoute);
-    document.title = route === 'game' ? `O grande desafio literário — ${SITE_NAME}` : `${SITE_NAME} — Entre palavras, ideias e transformações`;
+    document.title = route === 'game' ? `Perguntas de leitura — ${SITE_NAME}` : `${SITE_NAME} — Literatura brasileira`;
     return () => window.removeEventListener('hashchange', syncRoute);
   }, [route]);
 

@@ -1,0 +1,20 @@
+.quick-icon { display: grid; width: 28px; height: 28px; place-items: center; }
+.quick-icon-svg { width: 25px; height: 25px; display: block; }
+.literary-source { margin: 8px 0 20px; color: #857663; font: 500 8px/1.6 var(--sans); letter-spacing: .015em; }
+.literary-source a { margin-left: 5px; color: var(--wine); text-decoration: underline; text-decoration-color: #A64F3555; text-underline-offset: 3px; }
+.literary-source a:hover { text-decoration-color: currentColor; }
+.meaning-note .note-rule { width: 18px; height: 1px; flex: 0 0 auto; margin-top: 8px; background: var(--gold); }
+.mascot-mouth { width: 8%; height: 1.2%; position: absolute; top: 20%; left: 56%; z-index: 2; border-radius: 50%; background: #42271f; opacity: 0; transform: scaleY(.35); transform-origin: center; pointer-events: none; }
+.mood-talking .mascot-mouth { opacity: .82; animation: mascot-speak .32s ease-in-out infinite alternate; }
+.is-compact .mascot-mouth { display: none; }
+.mood-writing .mascot-mouth, .mood-thinking .mascot-mouth { display: none; }
+
+@keyframes mascot-speak { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+
+@media (max-width: 620px) {
+  .literary-source { margin: 7px 0 16px; font-size: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-talking .mascot-mouth { animation: none; }
+}

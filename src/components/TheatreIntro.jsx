@@ -4,12 +4,6 @@ import { INTRO_REPLAY_EVENT, PROJECT_MEMBERS, SCHOOL_NAME } from '../data/projec
 
 const INTRO_STORAGE_KEY = 'canaa-theatre-intro-seen-v1';
 
-const purpose = [
-  'Nosso propósito é apresentar a vida e a trajetória de Graça Aranha, conhecer sua obra mais conhecida, Canaã, e compreender as transformações sociais e culturais que marcaram o Pré-Modernismo brasileiro.',
-  'Ao longo desta experiência, vocês poderão explorar informações históricas, conhecer personagens, descobrir curiosidades e testar seus conhecimentos em uma roleta literária interativa.',
-  'Mais do que responder perguntas, queremos despertar a curiosidade pela literatura e compreender as ideias que ajudaram a construir a história cultural do Brasil.',
-];
-
 function hasSeenIntro() {
   try {
     return window.localStorage.getItem(INTRO_STORAGE_KEY) === 'true';
@@ -118,7 +112,7 @@ export default function TheatreIntro() {
 
       <div className="intro-stage">
         <div className="intro-portrait-wrap">
-            <div className="intro-portrait-frame"><AriranhaMascot mood={step === 3 ? 'writing' : 'talking'} className="intro-character" /></div>
+            <div className="intro-portrait-frame"><AriranhaMascot mood={step === 3 ? 'writing' : step === 0 ? 'curious' : 'talking'} className="intro-character" /></div>
             <span className="intro-portrait-caption">GRAÇA ARIRANHA <i>·</i> O ESCRITOR DE CANAÃ</span>
           </div>
 
@@ -127,33 +121,37 @@ export default function TheatreIntro() {
               <div className="intro-slide slide-welcome">
                 <p className="intro-overline">AS LUZES SE ACENDEM · O ESPETÁCULO VAI COMEÇAR</p>
                 <h1 id="intro-project-title">Senhoras e senhores,<br /><em>sejam muito bem-vindos!</em></h1>
-                <p className="intro-dialogue">Eu sou Graça Ariranha, seu anfitrião nesta viagem pela literatura brasileira.</p>
+                <p className="intro-dialogue">Eu sou Graça Ariranha. Vou apresentar a obra e algumas ideias que atravessam a literatura brasileira.</p>
                 <div className="intro-project-name">CANAÃ</div>
                 <p className="intro-tagline">Entre palavras, ideias e transformações.</p>
-                <p className="intro-description">Uma experiência literária sobre Graça Aranha e o Pré-Modernismo brasileiro.</p>
+                <p className="intro-description">Graça Aranha e o Pré-Modernismo brasileiro.</p>
               </div>
             )}
             {step === 1 && (
               <div className="intro-slide slide-group">
                 <p className="intro-overline">UMA APRESENTAÇÃO DA COMPANHIA</p>
-                <h2 id="intro-project-title">Toda boa obra nasce <em>de muitas mãos.</em></h2>
-                <p className="intro-dialogue">Mas uma boa obra nunca nasce de uma única mão. Este projeto foi construído por um grupo de estudantes que se reuniu para explorar a literatura brasileira. Permitam-me apresentar meus companheiros desta jornada!</p>
+                <h2 id="intro-project-title">Quem fez <em>este caderno.</em></h2>
+                <p className="intro-dialogue">Uma boa obra nunca nasce de uma única mão. Este projeto foi feito por estudantes que se reuniram para ler e discutir a literatura brasileira. Conheçam o grupo:</p>
                 <ul className="intro-members">{PROJECT_MEMBERS.map((name) => <li key={name}>{name}</li>)}</ul>
               </div>
             )}
             {step === 2 && (
               <div className="intro-slide slide-school">
-                <p className="intro-overline">UMA JORNADA DE LEITURA E DESCOBERTA</p>
+                <p className="intro-overline">COLÉGIO ESTADUAL VINÍCIUS DE MORAIS</p>
                 <h2 id="intro-project-title">Uma realização do<br /><em>{SCHOOL_NAME}.</em></h2>
-                <p className="intro-dialogue">Um projeto escolar dedicado ao estudo da literatura brasileira, desenvolvido pelos estudantes do Colégio Estadual Vinícius de Morais.</p>
+                <p className="intro-dialogue">Este trabalho de literatura brasileira foi desenvolvido por estudantes do Colégio Estadual Vinícius de Morais.</p>
                 <div className="intro-school-seal" aria-hidden="true"><span>CV</span><small>LITERATURA<br />BRASILEIRA</small></div>
               </div>
             )}
             {step === 3 && (
               <div className="intro-slide slide-purpose">
                 <p className="intro-overline">O PROPÓSITO DESTA VIAGEM</p>
-                <h2 id="intro-project-title">Uma obra, um tempo,<br /><em>muitas ideias para descobrir.</em></h2>
-                <div className="intro-purpose-copy">{purpose.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+                <h2 id="intro-project-title">O que este site <em>apresenta.</em></h2>
+                <div className="intro-purpose-copy">
+                  <p>Este site apresenta a vida e a obra de Graça Aranha e situa <em>Canaã</em> no Pré-Modernismo brasileiro.</p>
+                  <p>Nas próximas seções, você encontra contexto histórico, personagens, um glossário e notas sobre o autor. A roleta reúne vinte questões sobre o conteúdo.</p>
+                  <p>A leitura ajuda a reconhecer os debates do romance e as mudanças sociais e culturais do Brasil no início do século XX.</p>
+                </div>
               </div>
             )}
 

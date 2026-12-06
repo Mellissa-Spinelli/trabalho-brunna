@@ -2,10 +2,10 @@ import { SITE_NAME } from '../data/site.js';
 import { PROJECT_MEMBERS, SCHOOL_NAME } from '../data/project.js';
 
 const sections = [
-  ['escritor', 'O escritor'],
+  ['escritor', 'O autor'],
   ['canaa', 'Canaã'],
-  ['contexto', 'Contexto'],
-  ['curiosidades', 'Curiosidades'],
+  ['contexto', 'O tempo'],
+  ['curiosidades', 'Notas'],
 ];
 
 export default function SiteHeader({ isGame }) {

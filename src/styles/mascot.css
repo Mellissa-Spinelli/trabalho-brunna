@@ -92,6 +92,8 @@
 .mood-writing .mascot-reaction { opacity: 1; animation: ink-mark .9s ease-in-out infinite alternate; }
 .mood-talking .mascot-art { animation: mascot-talk .48s ease-in-out infinite alternate; }
 .mood-talking .mascot-eyelids { animation: none; }
+.mood-curious .mascot-art { animation: mascot-curious 2.8s ease-in-out infinite; }
+.mood-curious .mascot-eyelids { animation-duration: 4.4s; }
 .mood-thinking .mascot-eyelids, .mood-writing .mascot-eyelids { animation: none; }
 .is-compact { width: 52px; height: 68px; aspect-ratio: auto; overflow: hidden; }
 .is-compact .mascot-art { object-position: center top; }
@@ -173,6 +175,7 @@
 @keyframes mascot-think { from { transform: rotate(-1.5deg) translateY(0); } to { transform: rotate(1deg) translateY(2px); } }
 @keyframes writing-paper { from { transform: rotate(-.6deg) translateY(0); } to { transform: rotate(.6deg) translateY(1px); } }
 @keyframes mascot-talk { from { transform: translateY(0) rotate(-.4deg); } to { transform: translateY(-2px) rotate(.6deg); } }
+@keyframes mascot-curious { 0%, 100% { transform: translateY(0) rotate(0); } 28% { transform: translateY(-1px) rotate(-1.6deg); } 55% { transform: translateY(0) rotate(.8deg); } }
 @keyframes mascot-celebrate { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
 @keyframes mascot-encourage { 0%, 100% { transform: rotate(0); } 35%, 70% { transform: rotate(2deg); } 52% { transform: rotate(-2deg); } }
 @keyframes reaction-pop { to { opacity: 1; transform: scale(1) rotate(0); } }

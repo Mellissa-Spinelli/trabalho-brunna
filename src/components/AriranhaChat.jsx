@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import AriranhaMascot from './AriranhaMascot.jsx';
 
-const welcome = 'Que bom receber uma visita! Vamos conversar sobre literatura, imigração e as ideias que atravessam Canaã.';
+const welcome = 'Olá. Você pode perguntar sobre Graça Aranha, Canaã, seus personagens ou o contexto histórico.';
 
 const contextualNotes = {
-  escritor: 'Uma curiosidade: Graça Aranha também construiu carreira diplomática. O contato com outras culturas marcou sua trajetória intelectual.',
-  canaa: 'Milkau e Lentz representam visões bem diferentes sobre a sociedade. Quer comparar as ideias dos dois?',
-  contexto: 'O Brasil de 1902 era uma república recente, atravessada por mudanças e desigualdades profundas.',
-  curiosidades: 'Entre uma página e outra, sempre há uma boa descoberta. Qual destas curiosidades chamou sua atenção?',
-  jogo: 'Vamos testar seus conhecimentos? Prometo não julgar suas respostas: até escritor revisa o próprio texto.',
+  escritor: 'Graça Aranha também foi diplomata e um dos fundadores da Academia Brasileira de Letras.',
+  canaa: 'Milkau e Lentz defendem ideias opostas sobre imigração e formação do Brasil.',
+  contexto: 'Em 1902, o Brasil era uma república recente. A Abolição havia ocorrido apenas quatorze anos antes.',
+  curiosidades: 'As notas e o glossário desta seção explicam alguns nomes e conceitos do caderno.',
+  jogo: 'A roleta reúne vinte questões sobre os assuntos apresentados no site.',
 };
 
 const answers = [
@@ -26,7 +26,7 @@ const answers = [
 function answerFor(question) {
   const normalized = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   return answers.find(({ match }) => match.test(normalized))?.text
-    ?? 'Boa pergunta! Posso conversar sobre a vida de Graça Aranha, o romance Canaã, Milkau e Lentz, a imigração, o Pré-Modernismo e o contexto histórico. O que você gostaria de descobrir?';
+    ?? 'Posso responder sobre Graça Aranha, Canaã, Milkau e Lentz, imigração, Pré-Modernismo e contexto histórico. Qual desses assuntos você quer consultar?';
 }
 
 export default function AriranhaChat() {
@@ -89,17 +89,17 @@ export default function AriranhaChat() {
         <section className="chat-window" aria-label="Chat literário">
           <header className="chat-header">
             <AriranhaMascot mood={stage} compact />
-            <div><strong>ARIRANHA</strong><span>O ESCRITOR DE CANAÃ</span><small>Seu companheiro de descobertas literárias.</small></div>
+            <div><strong>ARIRANHA</strong><span>O ESCRITOR DE CANAÃ</span><small>Pergunte sobre o autor e o romance.</small></div>
             <button className="chat-close" type="button" onClick={() => setOpen(false)} aria-label="Fechar conversa">×</button>
           </header>
           <div className="chat-messages" ref={feed} aria-live="polite" aria-relevant="additions text">
             {context && <p className="chat-note">{context}</p>}
-            {!messages.length && <p className="chat-greeting">Uma boa pergunta costuma render uma boa conversa. O que você quer descobrir?</p>}
+            {!messages.length && <p className="chat-greeting">O que você quer saber?</p>}
             {messages.map((item, index) => <p className={`chat-message ${item.from}`} key={`${item.from}-${index}`}>{item.text}</p>)}
             {stage !== 'idle' && (
               <div className={`chat-thinking stage-${stage}`} role="status">
                 <AriranhaMascot mood={stage} compact />
-                <span>{stage === 'thinking' ? 'Deixe-me pensar um instante...' : stage === 'writing' ? 'Organizando as ideias na página…' : 'Uma boa pergunta!'}</span>
+                <span>{stage === 'thinking' ? 'Pensando…' : stage === 'writing' ? 'Preparando a resposta…' : 'Resposta pronta.'}</span>
                 {stage !== 'talking' && <i className="thinking-dots"><b /><b /><b /></i>}
               </div>
             )}
