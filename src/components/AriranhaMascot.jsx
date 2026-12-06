@@ -8,10 +8,22 @@ const moodLabels = {
   curious: 'observando com curiosidade',
 };
 
+const imageBase = `${import.meta.env.BASE_URL}images/`;
+
+function recoverMascotImage(event) {
+  const image = event.currentTarget;
+  if (image.dataset.recovered) {
+    image.hidden = true;
+    return;
+  }
+  image.dataset.recovered = 'true';
+  image.src = `${imageBase}ariranha.jpg`;
+}
+
 export default function AriranhaMascot({ mood = 'idle', className = '', compact = false }) {
   return (
     <div className={`ariranha-mascot mood-${mood} ${compact ? 'is-compact' : ''} ${className}`.trim()}>
-      <img className="mascot-art" src={mood === 'writing' ? './images/ariranha-writing.jpg' : './images/ariranha.jpg'} alt="" aria-hidden="true" />
+      <img className="mascot-art" src={`${imageBase}${mood === 'writing' ? 'ariranha-writing.jpg' : 'ariranha.jpg'}`} onError={recoverMascotImage} alt="" aria-hidden="true" />
       <span className="mascot-mouth" aria-hidden="true" />
       <span className="mascot-eyelids" aria-hidden="true" />
       <span className="mascot-thought" aria-hidden="true"><i /><i /><i /></span>

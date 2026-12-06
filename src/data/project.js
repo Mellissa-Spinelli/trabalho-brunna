@@ -12,7 +12,9 @@ export const PROJECT_MEMBERS = Object.freeze([
   'Nathalia Tavares',
 ]);
 
-export const SCHOOL_NAME = 'COLÉGIO ESTADUAL VINÍCIUS DE MORAIS';
+export const SCHOOL_NAME = 'CEPMG Hélio Veloso';
+export const TEACHER_LINE = 'Profª: Tânia';
+export const SUBJECT_LINE = 'Matéria: Língua Portuguesa';
 export const INTRO_REPLAY_EVENT = 'canaa:replay-intro';
 
 export function requestTheatreReplay() {

@@ -137,10 +137,10 @@ export default function TheatreIntro() {
             )}
             {step === 2 && (
               <div className="intro-slide slide-school">
-                <p className="intro-overline">COLÉGIO ESTADUAL VINÍCIUS DE MORAIS</p>
+                <p className="intro-overline">{SCHOOL_NAME}</p>
                 <h2 id="intro-project-title">Uma realização do<br /><em>{SCHOOL_NAME}.</em></h2>
-                <p className="intro-dialogue">Este trabalho de literatura brasileira foi desenvolvido por estudantes do Colégio Estadual Vinícius de Morais.</p>
-                <div className="intro-school-seal" aria-hidden="true"><span>CV</span><small>LITERATURA<br />BRASILEIRA</small></div>
+                <p className="intro-dialogue">Este trabalho de Língua Portuguesa foi desenvolvido por estudantes do {SCHOOL_NAME}.</p>
+                <div className="intro-school-seal" aria-hidden="true"><span>HV</span><small>LÍNGUA<br />PORTUGUESA</small></div>
               </div>
             )}
             {step === 3 && (

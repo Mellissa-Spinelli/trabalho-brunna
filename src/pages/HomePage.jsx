@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { SITE_NAME } from '../data/site.js';
 import { requestTheatreReplay } from '../data/project.js';
+import AriranhaMascot from '../components/AriranhaMascot.jsx';
 
 const quickLinks = [
   { number: '01', icon: 'portrait', title: 'Vida e obra', text: 'A trajetÃ³ria de GraÃ§a Aranha.', href: '#escritor' },
@@ -82,7 +83,7 @@ export default function HomePage() {
           <div className="hero-note"><span aria-hidden="true">â€”</span><span>Romance, imigraÃ§Ã£o e sociedade brasileira.</span></div>
         </div>
         <div className="hero-art" aria-label="Ariranha, personagem literÃ¡ria fictÃ­cia que acolhe as visitas do CANAÃƒ">
-          <div className="hero-art-frame"><img src="./images/ariranha.jpg" alt="Ariranha, uma lontra de terno antigo com livro e caneta-tinteiro" /></div>
+          <div className="hero-art-frame"><AriranhaMascot mood="idle" className="hero-mascot" /></div>
           <span className="art-caption">ARIRANHA <i>Â·</i> O ESCRITOR DE CANAÃƒ</span>
           <span className="art-seal" aria-hidden="true">C<br /><small>1902</small></span>
           <span className="art-leaf leaf-one" aria-hidden="true">â§</span>
@@ -138,49 +139,4 @@ export default function HomePage() {
             <p className="literary-source">ARANHA, GraÃ§a. <em>CanaÃ£</em>. 11. ed. Rio de Janeiro: Briguiet, 1959, p. 28. <a href="https://www.scielo.br/j/tem/a/pRjWmLmGFr5mptrzfFjrYnG/?lang=pt" target="_blank" rel="noreferrer">ReferÃªncia da passagem â†—</a></p>
             <p className="section-lede">O romance acompanha Milkau e Lentz, imigrantes alemÃ£es no EspÃ­rito Santo. As conversas entre eles expÃµem ideias opostas sobre imigraÃ§Ã£o, racismo, trabalho e futuro do paÃ­s.</p>
             <div className="character-grid">
-              <article className="character-card milkau-card"><span className="character-index">01 / HUMANISMO</span><h3>Milkau</h3><p>Representa uma visÃ£o humanista. Defende fraternidade, igualdade, integraÃ§Ã£o cultural e a possibilidade de convivÃªncia entre diferentes povos.</p><div className="character-tags"><span>Fraternidade</span><span>Igualdade</span><span>ConvivÃªncia</span></div></article>
-              <article className="character-card lentz-card"><span className="character-index">02 / HIERARQUIA</span><h3>Lentz</h3><p>Expressa ideias de superioridade racial, hierarquia entre os povos e dominaÃ§Ã£o dos considerados mais fortes. Sua visÃ£o permite discutir criticamente o racismo.</p><div className="character-tags"><span>Preconceito</span><span>DominaÃ§Ã£o</span><span>CrÃ­tica</span></div></article>
-            </div>
-            <div className="comparison-wrap"><h3>Dois olhares em conflito</h3><div className="comparison-table" role="table" aria-label="ComparaÃ§Ã£o entre Milkau e Lentz"><div role="row"><b role="columnheader">MILKAU</b><b role="columnheader">LENTZ</b></div><div role="row"><span role="cell">Humanismo e fraternidade</span><span role="cell">Superioridade racial</span></div><div role="row"><span role="cell">Igualdade entre pessoas</span><span role="cell">Hierarquia entre povos</span></div><div role="row"><span role="cell">IntegraÃ§Ã£o cultural</span><span role="cell">DominaÃ§Ã£o e preconceito</span></div><div role="row"><span role="cell">ConvivÃªncia humana</span><span role="cell">ForÃ§a como princÃ­pio social</span></div></div></div>
-            <aside className="meaning-note"><span className="note-rule" aria-hidden="true" /><p><b>O tÃ­tulo.</b> CanaÃ£ Ã© a terra prometida na tradiÃ§Ã£o bÃ­blica. No romance, a imagem da terra desejada acompanha o debate sobre que sociedade poderia se formar no Brasil.</p></aside>
-          </div>
-        </div>
-      </section>
-
-      <section className="content-section history-section" id="contexto">
-        <div className="container section-grid">
-          <div className="section-label"><span>03</span><i /> CONTEXTO</div>
-          <div className="section-body">
-            <p className="eyebrow dark-eyebrow">O BRASIL NO TEMPO DO ROMANCE</p>
-            <h2><em>â€œo futuro nÃ£o entenderÃ¡</em><br />o passadoâ€</h2>
-            <p className="literary-source">ARANHA, GraÃ§a. <em>CanaÃ£</em>. 11. ed. Rio de Janeiro: Briguiet, 1959, p. 37. <a href="https://www.scielo.br/j/tem/a/pRjWmLmGFr5mptrzfFjrYnG/?lang=pt" target="_blank" rel="noreferrer">ReferÃªncia da passagem â†—</a></p>
-            <p className="section-lede">Publicado no comeÃ§o da RepÃºblica, <em>CanaÃ£</em> trata de mudanÃ§as que ainda marcavam o paÃ­s depois da AboliÃ§Ã£o: imigraÃ§Ã£o, trabalho, racismo e disputa por terra.</p>
-            <div className="timeline">
-              {timeline.map((event, index) => <article className="timeline-item" key={event.year}><div className="timeline-marker"><span>{String(index + 1).padStart(2, '0')}</span></div><div className="timeline-copy"><time>{event.year}</time><h3>{event.title}</h3><p>{event.text}</p></div></article>)}
-            </div>
-            <h3 className="subsection-title">Temas que chegam Ã  literatura</h3>
-            <div className="characteristics-grid">{characteristics.map((item, index) => <div className="characteristic-card" key={item}><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></div>)}</div>
-            <aside className="editorial-note"><b>Uma observaÃ§Ã£o</b><p>O PrÃ©-Modernismo nÃ£o foi uma escola literÃ¡ria homogÃªnea. Foi um perÃ­odo de transiÃ§Ã£o que reuniu diferentes autores e formas de abordar a realidade brasileira.</p></aside>
-          </div>
-        </div>
-      </section>
-
-      <section className="content-section curiosities-section" id="curiosidades">
-        <div className="container section-grid">
-          <div className="section-label"><span>04</span><i /> NOTAS DE LEITURA</div>
-          <div className="section-body">
-            <p className="eyebrow dark-eyebrow">NOTAS DE LEITURA</p><h2>Fatos e <em>termos.</em></h2>
-            <div className="curiosity-grid">{curiosities.map((item, index) => <details className="curiosity-card" key={item}><summary><span>{String(index + 1).padStart(2, '0')}</span><b>{curiosityTitles[index]}</b><i aria-hidden="true">+</i></summary><p>{item}</p></details>)}</div>
-            <h3 className="subsection-title glossary-title">GlossÃ¡rio</h3>
-            <div className="glossary-grid">{glossary.map(([term, definition]) => <article className="glossary-card" key={term}><h4>{term}</h4><p>{definition}</p></article>)}</div>
-          </div>
-        </div>
-      </section>
-
-      <section className="challenge-band">
-        <div className="container challenge-inner"><div><p className="eyebrow">05 Â· QUESTÃ•ES</p><h2>Leia. Pense.<br /><em>Responda.</em></h2><p>Vinte questÃµes sobre GraÃ§a Aranha, <em>CanaÃ£</em> e o contexto histÃ³rico.</p></div><a className="button button-paper" href="#/jogo">Acessar as questÃµes <span aria-hidden="true">â†—</span></a><span className="challenge-ornament" aria-hidden="true">â€”</span></div>
-      </section>
-      <footer className="site-footer container"><span>Â© 2026 CANAÃƒ Â· Projeto escolar de Literatura Brasileira</span><span>Ariranha Ã© uma personagem ficcional, criada para este projeto e inspirada na ariranha brasileira.</span><a href="#inicio">Voltar ao inÃ­cio â†‘</a></footer>
-    </main>
-  );
-}
+       9ëkh‘éì¶»§q«^vãÂö#â6æ:2:’FW'&&öÖWF–FæG&Fœ:|:6ò,:Ö&Æ–6âæò&öÖæ6RÂ–ÖvVÒFFW'&FW6V¦F6ö×æ†òFV&FR6ö'&RVR6ö6–VFFRöFW&–6Rf÷&Ö"æò'&6–ÂãÂ÷ãÂö6–FSà¢ÂöF—cà¢ÂöF—cà¢Â÷6V7F–öãà ¢Ç6V7F–öâ6Æ74æÖSÒ&6öçFVçB×6V7F–öâ†—7F÷'’×6V7F–öâ"–CÒ&6öçFW‡Fò#à¢ÆF—b6Æ74æÖSÒ&6öçF–æW"6V7F–öâÖw&–B#à¢ÆF—b6Æ74æÖSÒ'6V7F–öâÖÆ&VÂ#ãÇ7ãã3Â÷7ããÆ’óâ4ôåDU…DóÂöF—cà¢ÆF—b6Æ74æÖSÒ'6V7F–öâÖ&öG’#à¢Ç6Æ74æÖSÒ&W–V'&÷rF&²ÖW–V'&÷r#äò%$4”ÂäòDTÕòDò$ôÔä4SÂ÷à¢Æƒ#ãÆVÓî(	ÆògWGW&òì:6òVçFVæFW,:ÂöVÓãÆ'"óæò76Fş(	ÓÂöƒ#à¢Ç6Æ74æÖSÒ&Æ—FW&'’×6÷W&6R#ä$ä„Âw&:vâÆVÓä6æ:3ÂöVÓâââVBâ&–òFR¦æV—&ó¢'&–wV–WBÂ“S’Ââ3râÆ‡&VcÒ&‡GG3¢ò÷wwrç66–VÆòæ'"ö¢÷FVÒö÷&¥vÔÆÔtg#V×G'¦df§%–äróöÆæs×B"F&vWCÒ%ö&Ææ²"&VÃÒ&æ÷&VfW'&W"#å&VfW,:¦æ6–F76vVÒ(isÂöãÂ÷à¢Ç6Æ74æÖSÒ'6V7F–öâÖÆVFR#åV&Æ–6Fòæò6öÖ\:vòF&W;¦&Æ–6ÂÆVÓä6æ:3ÂöVÓâG&FFR×VFì:v2VR–æFÖ&6fÒò:×2FWö—2F&öÆœ:|:6ó¢–Ö–w&:|:6òÂG&&Æ†òÂ&6—6ÖòRF—7WF÷"FW'&ãÂ÷à¢ÆF—b6Æ74æÖSÒ'F–ÖVÆ–æR#à¢·F–ÖVÆ–æRæÖ‚†WfVçBÂ–æFW‚’ÓâÆ'F–6ÆR6Æ74æÖSÒ'F–ÖVÆ–æRÖ—FVÒ"¶W“×¶WfVçBç–V'ÓãÆF—b6Æ74æÖSÒ'F–ÖVÆ–æRÖÖ&¶W"#ãÇ7ãçµ7G&–ær†–æFW‚²’çE7F'Bƒ"Âsr—ÓÂ÷7ããÂöF—cãÆF—b6Æ74æÖSÒ'F–ÖVÆ–æRÖ6÷’#ãÇF–ÖSç¶WfVçBç–V'ÓÂ÷F–ÖSãÆƒ3ç¶WfVçBçF—FÆWÓÂöƒ3ãÇç¶WfVçBçFW‡GÓÂ÷ãÂöF—cãÂö'F–6ÆSâ—Ğ¢ÂöF—cà¢Æƒ26Æ74æÖSÒ'7V'6V7F–öâ×F—FÆR#åFVÖ2VR6†VvÒ:Æ—FW&GW&Âöƒ3à¢ÆF—b6Æ74æÖSÒ&6†&7FW&—7F–72Öw&–B#ç¶6†&7FW&—7F–72æÖ‚†—FVÒÂ–æFW‚’ÓâÆF—b6Æ74æÖSÒ&6†&7FW&—7F–2Ö6&B"¶W“×¶—FV×ÓãÇ7ãçµ7G&–ær†–æFW‚²’çE7F'Bƒ"Âsr—ÓÂ÷7ããÇç¶—FV×ÓÂ÷ãÂöF—câ—ÓÂöF—cà¢Æ6–FR6Æ74æÖSÒ&VF—F÷&–ÂÖæ÷FR#ãÆ#åVÖö'6W'f:|:6óÂö#ãÇäò,:’ÔÖöFW&æ—6Öòì:6òfö’VÖW66öÆÆ—FW,:&–†öÖö|:¦æVâfö’VÒW,:ÖöFòFRG&ç6œ:|:6òVR&WVæ—RF–fW&VçFW2WF÷&W2Rf÷&Ö2FR&÷&F"&VÆ–FFR'&6–ÆV—&ãÂ÷ãÂö6–FSà¢ÂöF—cà¢ÂöF—cà¢Â÷6V7F–öãà ¢Ç6V7F–öâ6Æ74æÖSÒ&6öçFVçB×6V7F–öâ7W&–÷6—F–W2×6V7F–öâ"–CÒ&7W&–÷6–FFW2#à¢ÆF—b6Æ74æÖSÒ&6öçF–æW"6V7F–öâÖw&–B#à¢ÆF—b6Æ74æÖSÒ'6V7F–öâÖÆ&VÂ#ãÇ7ããCÂ÷7ããÆ’óâäõD2DRÄT•EU$ÂöF—cà¢ÆF—b6Æ74æÖSÒ'6V7F–öâÖ&öG’#à¢Ç6Æ74æÖSÒ&W–V'&÷rF&²ÖW–V'&÷r#ääõD2DRÄT•EU$Â÷ãÆƒ#äfF÷2RÆVÓçFW&Ö÷2ãÂöVÓãÂöƒ#à¢ÆF—b6Æ74æÖSÒ&7W&–÷6—G’Öw&–B#ç¶7W&–÷6—F–W2æÖ‚†—FVÒÂ–æFW‚’ÓâÆFWF–Ç26Æ74æÖSÒ&7W&–÷6—G’Ö6&B"¶W“×¶—FV×ÓãÇ7VÖÖ'“ãÇ7ãçµ7G&–ær†–æFW‚²’çE7F'Bƒ"Âsr—ÓÂ÷7ããÆ#ç¶7W&–÷6—G•F—FÆW5¶–æFW…×ÓÂö#ãÆ’&–Ö†–FFVãÒ'G'VR#â³Âö“ãÂ÷7VÖÖ'“ãÇç¶—FV×ÓÂ÷ãÂöFWF–Ç3â—ÓÂöF—cà¢Æƒ26Æ74æÖSÒ'7V'6V7F–öâ×F—FÆRvÆ÷76'’×F—FÆR#ävÆ÷7<:&–óÂöƒ3à¢ÆF—b6Æ74æÖSÒ&vÆ÷76'’Öw&–B#ç¶vÆ÷76'’æÖ‚…·FW&ÒÂFVf–æ—F–öåÒ’ÓâÆ'F–6ÆR6Æ74æÖSÒ&vÆ÷76'’Ö6&B"¶W“×·FW&×ÓãÆƒCç·FW&×ÓÂöƒCãÇç¶FVf–æ—F–öçÓÂ÷ãÂö'F–6ÆSâ—ÓÂöF—cà¢ÂöF—cà¢ÂöF—cà¢Â÷6V7F–öãà ¢Ç6V7F–öâ6Æ74æÖSÒ&6†ÆÆVævRÖ&æB#à¢ÆF—b6Æ74æÖSÒ&6öçF–æW"6†ÆÆVævRÖ–ææW"#ãÆF—cãÇ6Æ74æÖSÒ&W–V'&÷r#ãR+rTU5L9TU3Â÷ãÆƒ#äÆV–âVç6RãÆ'"óãÆVÓå&W7öæFãÂöVÓãÂöƒ#ãÇåf–çFRVW7L;VW26ö'&Rw&:v&æ†ÂÆVÓä6æ:3ÂöVÓâRò6öçFW‡Fò†—7L;7&–6òãÂ÷ãÂöF—cãÆ6Æ74æÖSÒ&'WGFöâ'WGFöâ×W""‡&VcÒ"2ö¦övò#ä6W76"2VW7L;VW2Ç7â&–Ö†–FFVãÒ'G'VR#î(isÂ÷7ããÂöãÇ7â6Æ74æÖSÒ&6†ÆÆVævRÖ÷&æÖVçB"&–Ö†–FFVãÒ'G'VR#î(	CÂ÷7ããÂöF—cà¢Â÷6V7F–öãà¢Æfö÷FW"6Æ74æÖSÒ'6—FRÖfö÷FW"6öçF–æW"#ãÇ7ãì*’##b4ä82+r&ö¦WFòW66öÆ"FRÆ—FW&GW&'&6–ÆV—&Â÷7ããÇ7ãä&—&æ†:’VÖW'6öævVÒf–66–öæÂÂ7&–F&W7FR&ö¦WFòR–ç7—&Fæ&—&æ†'&6–ÆV—&ãÂ÷7ããÆ‡&VcÒ"6–æ–6–ò#åföÇF"ò–ì:Ö6–ò(iÂöãÂöfö÷FW#à¢ÂöÖ–ãà¢“°§Ğ 

@@ -15,6 +15,7 @@
   display: block;
   position: relative;
   flex: 0 0 auto;
+  background: var(--coffee);
   isolation: isolate;
 }
 .mascot-art {
@@ -29,11 +30,11 @@
   will-change: transform;
 }
 .mascot-eyelids {
-  width: 8%;
-  height: 1.7%;
+  width: 7%;
+  height: 1.9%;
   position: absolute;
-  top: 14.2%;
-  left: 40.5%;
+  top: 12.2%;
+  left: 47%;
   z-index: 2;
   border-radius: 50%;
   background: #493126;
@@ -47,7 +48,7 @@
   width: 100%;
   height: 100%;
   position: absolute;
-  left: 150%;
+  left: 100%;
   border-radius: inherit;
   background: inherit;
   content: '';
@@ -87,17 +88,17 @@
 .mood-correct .mascot-reaction { opacity: 1; animation: reaction-pop .5s ease-out both; }
 .mood-incorrect .mascot-art { animation: mascot-encourage 1.2s ease-in-out 1; }
 .mood-incorrect .mascot-reaction { color: var(--terracotta); opacity: 1; animation: reaction-pop .5s ease-out both; }
-.mood-thinking .mascot-art { animation: mascot-think 1.1s ease-in-out infinite alternate; }
-.mood-writing .mascot-art { animation: writing-paper .55s ease-in-out infinite alternate; }
+.mood-thinking .mascot-art { animation: mascot-think 1.35s ease-in-out infinite alternate; }
+.mood-writing .mascot-art { animation: writing-paper .68s ease-in-out infinite alternate; }
 .mood-writing .mascot-reaction { opacity: 1; animation: ink-mark .9s ease-in-out infinite alternate; }
-.mood-talking .mascot-art { animation: mascot-talk .48s ease-in-out infinite alternate; }
+.mood-talking .mascot-art { animation: mascot-talk .62s ease-in-out infinite alternate; }
 .mood-talking .mascot-eyelids { animation: none; }
 .mood-curious .mascot-art { animation: mascot-curious 2.8s ease-in-out infinite; }
 .mood-curious .mascot-eyelids { animation-duration: 4.4s; }
 .mood-thinking .mascot-eyelids, .mood-writing .mascot-eyelids { animation: none; }
 .is-compact { width: 52px; height: 68px; aspect-ratio: auto; overflow: hidden; }
 .is-compact .mascot-art { object-position: center top; }
-.is-compact .mascot-eyelids { width: 8%; height: 2%; top: 14%; }
+.is-compact .mascot-eyelids { width: 7%; height: 2%; top: 12%; }
 .is-compact .mascot-thought { top: 7%; right: 3%; gap: 2px; }
 .is-compact .mascot-thought i { width: 3px; height: 3px; }
 .is-compact .mascot-reaction { top: 9%; right: 2%; font-size: 14px; }
@@ -105,7 +106,8 @@
 .hero { background-color: var(--coffee); background-image: radial-gradient(ellipse at 78% 44%, #A64F350c, transparent 40%), repeating-linear-gradient(0deg, #ffffff04 0, #ffffff04 1px, transparent 1px, transparent 5px); }
 .hero::before { border-color: #C69A5859; }
 .hero-art-frame { width: 94%; height: 100%; top: 0; left: 0; overflow: visible; border: 0; background: transparent; box-shadow: none; transform: none; }
-.hero-art-frame img { object-fit: contain; object-position: center; filter: drop-shadow(0 18px 19px #30221D50); }
+.hero-mascot { width: 100%; height: 100%; aspect-ratio: auto; }
+.hero-art-frame .mascot-art { object-fit: contain; object-position: center; filter: drop-shadow(0 18px 19px #30221D50); }
 .hero-art::before { inset: 25px 18px 17px 28px; border-color: #C69A5859; transform: rotate(2deg); }
 .hero-art::after { inset: 40px 33px 32px 42px; border-color: #E9D6B82a; }
 .art-caption { right: -1px; bottom: 17px; color: #E9D6B8; font-size: 7px; }
@@ -114,8 +116,8 @@
 .ariranha-chat { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
 .ariranha-chat > * { pointer-events: auto; }
 .chat-launcher {
-  width: 76px;
-  height: 98px;
+  width: 86px;
+  height: 124px;
   position: relative;
   display: grid;
   place-items: center;
@@ -129,9 +131,9 @@
   transition: transform .2s ease, background .2s ease;
 }
 .chat-launcher:hover { transform: translateY(-3px); }
-.chat-launcher .ariranha-mascot { width: 72px; height: 98px; position: absolute; bottom: 0; left: 1px; overflow: hidden; }
+.chat-launcher .ariranha-mascot { width: 100%; height: 100%; aspect-ratio: auto; position: absolute; bottom: 0; left: 0; overflow: hidden; border-radius: inherit; }
 .chat-launcher .mascot-art { filter: drop-shadow(0 2px 3px #30221d33); }
-.launcher-label { position: absolute; right: 78px; bottom: 12px; width: max-content; padding: 9px 12px; border: 1px solid #C69A5866; color: var(--cream); background: var(--coffee); box-shadow: 0 4px 14px #30221d20; font: 700 9px var(--sans); letter-spacing: .04em; }
+.launcher-label { position: absolute; right: 88px; bottom: 12px; width: max-content; padding: 9px 12px; border: 1px solid #C69A5866; color: var(--cream); background: var(--coffee); box-shadow: 0 4px 14px #30221d20; font: 700 9px var(--sans); letter-spacing: .04em; }
 .launcher-label::after { width: 7px; height: 7px; position: absolute; top: 50%; right: -4px; border-top: 1px solid #C69A5866; border-right: 1px solid #C69A5866; background: var(--coffee); content: ''; transform: translateY(-50%) rotate(45deg); }
 .launcher-close { font: 400 30px/1 var(--sans); }
 
@@ -170,14 +172,14 @@
 .result-mascot .mascot-art { max-height: 172px; object-position: center top; }
 .result-mascot .mascot-eyelids { display: none; }
 
-@keyframes mascot-idle { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(.4deg); } }
-@keyframes mascot-blink { 0%, 43%, 47%, 83%, 87%, 100% { opacity: 0; transform: scaleY(.1); } 45%, 85% { opacity: .86; transform: scaleY(1); } }
-@keyframes mascot-think { from { transform: rotate(-1.5deg) translateY(0); } to { transform: rotate(1deg) translateY(2px); } }
-@keyframes writing-paper { from { transform: rotate(-.6deg) translateY(0); } to { transform: rotate(.6deg) translateY(1px); } }
-@keyframes mascot-talk { from { transform: translateY(0) rotate(-.4deg); } to { transform: translateY(-2px) rotate(.6deg); } }
-@keyframes mascot-curious { 0%, 100% { transform: translateY(0) rotate(0); } 28% { transform: translateY(-1px) rotate(-1.6deg); } 55% { transform: translateY(0) rotate(.8deg); } }
-@keyframes mascot-celebrate { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
-@keyframes mascot-encourage { 0%, 100% { transform: rotate(0); } 35%, 70% { transform: rotate(2deg); } 52% { transform: rotate(-2deg); } }
+@keyframes mascot-idle { 0%, 100% { transform: translateY(0) rotate(0) scaleY(1); } 45% { transform: translateY(-3px) rotate(.65deg) scaleY(1.01); } 70% { transform: translateY(-1px) rotate(-.35deg) scaleY(.995); } }
+@keyframes mascot-blink { 0%, 42%, 46%, 80%, 84%, 100% { opacity: 0; transform: scaleY(.1); } 44%, 82% { opacity: .92; transform: scaleY(1); } }
+@keyframes mascot-think { from { transform: rotate(-2.5deg) translate(0, 0); } to { transform: rotate(2deg) translate(2px, 2px); } }
+@keyframes writing-paper { from { transform: rotate(-1deg) translateY(0); } to { transform: rotate(1deg) translateY(2px); } }
+@keyframes mascot-talk { from { transform: translateY(1px) rotate(-1deg); } to { transform: translateY(-3px) rotate(1.1deg); } }
+@keyframes mascot-curious { 0%, 100% { transform: translateY(0) rotate(0); } 25%, 48% { transform: translateY(-2px) rotate(-2.6deg); } 70% { transform: translateY(0) rotate(1.2deg); } }
+@keyframes mascot-celebrate { from { transform: translateY(0) rotate(-3deg) scale(1); } to { transform: translateY(-9px) rotate(3deg) scale(1.025); } }
+@keyframes mascot-encourage { 0%, 100% { transform: rotate(0) translateX(0); } 30%, 70% { transform: rotate(2deg) translateX(2px); } 50%, 90% { transform: rotate(-2deg) translateX(-2px); } }
 @keyframes reaction-pop { to { opacity: 1; transform: scale(1) rotate(0); } }
 @keyframes ink-mark { from { transform: translateY(2px) rotate(-8deg); } to { transform: translateY(-2px) rotate(8deg); } }
 @keyframes thought-pulse { from { opacity: .35; transform: translateY(2px) scale(.75); } to { opacity: 1; transform: translateY(-2px) scale(1); } }
@@ -189,9 +191,8 @@
   .art-caption { right: -4px; bottom: 13px; font-size: 6px; }
   .art-seal { right: -5px; }
   .ariranha-chat { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
-  .chat-launcher { width: 70px; height: 90px; }
-  .chat-launcher .ariranha-mascot { width: 66px; height: 90px; }
-  .launcher-label { right: 78px; }
+  .chat-launcher { width: 78px; height: 112px; }
+  .launcher-label { right: 82px; }
   .chat-window { width: min(370px, calc(100vw - 24px)); height: min(490px, calc(100dvh - 100px)); min-height: 330px; }
   .chat-header { min-height: 72px; }
   .result-mascot { width: 75px; bottom: 3px; left: 4px; opacity: .88; }

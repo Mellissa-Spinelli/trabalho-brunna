@@ -1,5 +1,5 @@
 import { SITE_NAME } from '../data/site.js';
-import { PROJECT_MEMBERS, SCHOOL_NAME } from '../data/project.js';
+import { PROJECT_MEMBERS, SCHOOL_NAME, SUBJECT_LINE, TEACHER_LINE } from '../data/project.js';
 
 const sections = [
   ['escritor', 'O autor'],
@@ -15,7 +15,11 @@ export default function SiteHeader({ isGame }) {
         <div className="project-credits-inner">
           <span className="project-credits-label">PROJETO DESENVOLVIDO POR:</span>
           <span className="project-credits-names">{PROJECT_MEMBERS.join(' · ')}</span>
-          <strong className="project-credits-school">{SCHOOL_NAME}</strong>
+          <div className="project-credits-school">
+            <strong>{SCHOOL_NAME}</strong>
+            <span>{TEACHER_LINE}</span>
+            <span>{SUBJECT_LINE}</span>
+          </div>
         </div>
       </aside>
       <header className="site-header">

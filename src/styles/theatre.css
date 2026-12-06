@@ -11,9 +11,9 @@
 }
 .project-credits-inner {
   width: min(1280px, calc(100% - 48px));
-  min-height: 43px;
+  min-height: 50px;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(205px, auto);
   align-items: center;
   gap: 5px 15px;
   margin: 0 auto;
@@ -21,7 +21,8 @@
 }
 .project-credits-label { color: var(--gold); font: 700 7px var(--sans); letter-spacing: .14em; white-space: nowrap; }
 .project-credits-names { color: #F4E7D0; font: 500 9px/1.55 var(--sans); }
-.project-credits-school { color: #E9D6B8; font: 700 8px var(--sans); letter-spacing: .06em; text-align: right; white-space: nowrap; }
+.project-credits-school { display: grid; gap: 2px; color: #E9D6B8; font: 500 7px/1.25 var(--sans); letter-spacing: .035em; text-align: right; }
+.project-credits-school strong { color: var(--gold); font: 700 8px/1.25 var(--sans); letter-spacing: .06em; }
 .site-header { position: relative; top: auto; z-index: 1; }
 
 .intro-replay-trigger { padding: 0; border: 0; color: #E9D6B8; background: transparent; cursor: pointer; }
@@ -125,7 +126,7 @@
 .intro-portrait-wrap { width: clamp(185px, 25vw, 285px); flex: 0 0 auto; text-align: center; animation: host-arrive .8s ease both; }
 .intro-portrait-frame { height: min(450px, 53dvh); min-height: 310px; overflow: hidden; border: 1px solid #C69A58aa; outline: 5px solid #C69A5814; background: var(--coffee); box-shadow: 0 15px 45px #1e15127d, inset 0 0 0 5px #C69A5828; }
 .intro-character { width: 100%; height: 100%; }
-.intro-character .mascot-art { width: 100%; height: 100%; object-fit: cover; animation: intro-host-gesture 3.8s ease-in-out infinite; }
+  .intro-character .mascot-art { width: 100%; height: 100%; object-fit: contain; }
 .intro-character .mascot-eyelids { display: none; }
 .intro-portrait-caption { display: block; margin-top: 14px; color: #E9D6B8; font: 700 7px var(--sans); letter-spacing: .14em; }
 .intro-portrait-caption i { color: var(--gold); font-style: normal; }
@@ -166,8 +167,8 @@
 @keyframes member-appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 940px) {
-  .project-credits-inner { width: calc(100% - 36px); grid-template-columns: auto 1fr; gap: 4px 12px; }
-  .project-credits-label { grid-column: 1; }.project-credits-school { grid-column: 2; grid-row: 1; }
+  .project-credits-inner { width: calc(100% - 36px); grid-template-columns: minmax(0, 1fr) minmax(190px, auto); gap: 5px 12px; }
+  .project-credits-label { grid-column: 1; grid-row: 1; }.project-credits-school { grid-column: 2; grid-row: 1 / span 2; }
   .project-credits-names { grid-column: 1 / -1; grid-row: 2; }
   .intro-stage { width: min(100% - 44px, 800px); gap: 26px; }
   .intro-portrait-wrap { width: clamp(160px, 24vw, 220px); }
@@ -177,8 +178,11 @@
 }
 
 @media (max-width: 620px) {
-  .project-credits-inner { width: calc(100% - 28px); min-height: 0; gap: 4px 8px; padding-block: 7px; }
-  .project-credits-label { font-size: 7px; }.project-credits-school { font-size: 7px; }.project-credits-names { font-size: 8px; line-height: 1.45; }
+  .project-credits-inner { width: calc(100% - 28px); min-height: 0; grid-template-columns: 1fr; gap: 4px; padding-block: 8px; }
+  .project-credits-label { grid-column: 1; grid-row: 1; font-size: 7px; }
+  .project-credits-school { grid-column: 1; grid-row: 2; gap: 2px; font-size: 7px; text-align: left; }
+  .project-credits-school strong { font-size: 8px; }
+  .project-credits-names { grid-column: 1; grid-row: 3; font-size: 8px; line-height: 1.45; }
   .theatre-intro { overflow-y: auto; }
   .theatre-content { min-height: 100dvh; }
   .intro-topline, .intro-footer { width: calc(100% - 28px); gap: 8px; }
@@ -204,6 +208,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theatre-backdrop::before, .intro-character .mascot-art, .intro-portrait-wrap, .intro-copy, .intro-slide, .intro-members li { animation: none !important; }
+  .theatre-backdrop::before, .intro-portrait-wrap, .intro-copy, .intro-slide, .intro-members li { animation: none !important; }
+  .intro-character .mascot-art { animation: none !important; }
   .curtain-panel, .curtain-valance, .curtain-tassel, .intro-topline, .intro-stage, .intro-footer { transition-duration: .01ms !important; }
 }
