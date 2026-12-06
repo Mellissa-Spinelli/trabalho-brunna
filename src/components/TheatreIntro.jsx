@@ -105,16 +105,21 @@ export default function TheatreIntro() {
       <div className="theatre-curtains" aria-hidden="true"><span className="curtain-panel curtain-left" /><span className="curtain-panel curtain-right" /><span className="curtain-valance" /><span className="curtain-tassel tassel-left" /><span className="curtain-tassel tassel-right" /></div>
       <div className="theatre-content">
         <header className="intro-topline">
-          <span className="intro-brand"><i aria-hidden="true">C</i> CANAÃ</span>
-          <span>UM CADERNO DE LITERATURA BRASILEIRA</span>
-          <button className="intro-skip" type="button" onClick={skip}>Pular apresentação <span aria-hidden="true">↗</span></button>
+          <div className="intro-topline-main">
+            <span className="intro-brand"><i aria-hidden="true">C</i> CANAÃ</span>
+            <span>UM CADERNO DE LITERATURA BRASILEIRA</span>
+            <button className="intro-skip" type="button" onClick={skip}>Pular apresentação <span aria-hidden="true">↗</span></button>
+          </div>
+          <ul className="intro-cast" aria-label="Integrantes do grupo">
+            {PROJECT_MEMBERS.map((name, index) => <li key={name} style={{ '--cast-delay': `${index * 0.13}s` }}>{name}</li>)}
+          </ul>
         </header>
 
       <div className="intro-stage">
         <div className="intro-portrait-wrap">
-            <div className="intro-portrait-frame"><AriranhaMascot mood={step === 3 ? 'writing' : step === 0 ? 'curious' : 'talking'} className="intro-character" /></div>
-            <span className="intro-portrait-caption">GRAÇA ARIRANHA <i>·</i> O ESCRITOR DE CANAÃ</span>
-          </div>
+          <div className="intro-portrait-frame"><AriranhaMascot mood={step === 3 ? 'writing' : step === 0 ? 'curious' : 'talking'} className="intro-character" /></div>
+          <span className="intro-portrait-caption">GRAÇA ARIRANHA <i>·</i> O ESCRITOR DE CANAÃ</span>
+        </div>
 
           <div className="intro-copy" key={step}>
             {step === 0 && (
@@ -132,7 +137,6 @@ export default function TheatreIntro() {
                 <p className="intro-overline">UMA APRESENTAÇÃO DA COMPANHIA</p>
                 <h2 id="intro-project-title">Quem fez <em>este caderno.</em></h2>
                 <p className="intro-dialogue">Uma boa obra nunca nasce de uma única mão. Este projeto foi feito por estudantes que se reuniram para ler e discutir a literatura brasileira. Conheçam o grupo:</p>
-                <ul className="intro-members">{PROJECT_MEMBERS.map((name) => <li key={name}>{name}</li>)}</ul>
               </div>
             )}
             {step === 2 && (
@@ -147,7 +151,7 @@ export default function TheatreIntro() {
               <div className="intro-slide slide-purpose">
                 <p className="intro-overline">O PROPÓSITO DESTA VIAGEM</p>
                 <h2 id="intro-project-title">O que este site <em>apresenta.</em></h2>
-                <div className="intro-purpose-copy">
+                <div className="intro-purpose-copy" aria-label="O que você vai encontrar no site">
                   <p>Este site apresenta a vida e a obra de Graça Aranha e situa <em>Canaã</em> no Pré-Modernismo brasileiro.</p>
                   <p>Nas próximas seções, você encontra contexto histórico, personagens, um glossário e notas sobre o autor. A roleta reúne vinte questões sobre o conteúdo.</p>
                   <p>A leitura ajuda a reconhecer os debates do romance e as mudanças sociais e culturais do Brasil no início do século XX.</p>
@@ -174,3 +178,4 @@ export default function TheatreIntro() {
     </section>
   );
 }
+
